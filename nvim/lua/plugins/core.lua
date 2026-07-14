@@ -30,6 +30,7 @@ return {
     "nvim-treesitter/nvim-treesitter",
     opts = {
       ensure_installed = {
+        -- "prettier",
         "bash",
         "html",
         "javascript",
@@ -61,7 +62,7 @@ return {
         "rst",
         --- for makefile
         "clang",
-        "gcc",
+        -- "gcc",
         "make",
         "cmake",
       },

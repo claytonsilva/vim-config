@@ -2,7 +2,7 @@
 -- javascript, typescript
 local eslint = require("efmls-configs.linters.eslint")
 local prettier = require("efmls-configs.formatters.prettier")
-local xo = require("efmls-configs.linters.xo")
+-- local xo = require("efmls-configs.linters.xo")
 -- lua
 local luacheck = require("efmls-configs.linters.luacheck")
 -- docker
@@ -33,8 +33,8 @@ local languages = {
   css = { prettier, stylelint },
   scss = { prettier, stylelint },
   less = { prettier, stylelint },
-  javascript = { eslint, prettier, xo },
-  typescript = { eslint, prettier, xo },
+  javascript = { eslint, prettier },
+  typescript = { eslint, prettier },
   lua = { luacheck },
   go = { golangci_lint, gofmt, goimports },
   docker = { hadolint },
