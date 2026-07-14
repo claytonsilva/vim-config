@@ -38,6 +38,7 @@ local_vim.g.maplocalleader = "\\"
 
 -- lazyvim options
 local_vim.g.ai_cmp = true
+local_vim.g.lazyvim_prettier_needs_config = false
 
 -- python options
 -- LSP Server to use for Python.
