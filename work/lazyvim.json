@@ -12,14 +12,11 @@
     "lazyvim.plugins.extras.lang.terraform",
     "lazyvim.plugins.extras.lang.toml",
     "lazyvim.plugins.extras.lang.yaml",
-    "lazyvim.plugins.extras.lang.prisma",
     "lazyvim.plugins.extras.lang.typescript",
     "lazyvim.plugins.extras.util.dot",
     "lazyvim.plugins.extras.util.gitui",
     "lazyvim.plugins.extras.vscode",
-    "lazyvim.plugins.extras.ai.copilot",
-    "lazyvim.plugins.extras.ai.copilot-chat",
-    "lazyvim.plugins.extras.ai.avante"
+    "lazyvim.plugins.extras.ai.copilot"
   ],
   "install_version": 8,
   "news": {
