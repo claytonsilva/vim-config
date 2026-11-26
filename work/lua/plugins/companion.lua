@@ -1,11 +1,13 @@
--- Available models (copilot adapter):
---   claude-sonnet-4   → Claude Sonnet 4 (default)
---   claude-opus-4-5   → Claude Opus 4.5
---   gpt-4o            → GPT-4o
---   gpt-4.1           → GPT-4.1
-local model = "claude-sonnet-4.5"
+-- cursor_cli (ACP) requires parameterized model IDs. Run `agent acp` and inspect
+-- session/new → configOptions → model, or use `agent models` for CLI --model IDs.
+-- Examples:
+--   composer-2.5[fast=true]
+--   claude-sonnet-5[thinking=true,context=300k,effort=high]
+--   gpt-5.6-sol[context=272k,reasoning=medium,fast=false]
+--   auto-smart[optimize_for=balanced]
+local model = "composer-2.5[fast=true]"
 
-local adapter = { name = "copilot", model = model }
+local adapter = { name = "cursor_cli", model = model }
 
 local mcphub = {
   callback = "mcphub.extensions.codecompanion",
