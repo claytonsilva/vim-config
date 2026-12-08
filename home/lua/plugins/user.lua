@@ -84,4 +84,47 @@ return {
       { "nvim-lua/plenary.nvim" },
     },
   },
+  -- LazyVim extra lang.terraform registra terraform_validate no nvim-lint.
+  -- Sem .terraform ou com terraform indisponível (ex.: tenv/.terraform-version),
+  -- o validate não retorna JSON e o parser padrão mostra "Parser failed" ao abrir .tf.
+  {
+    "mfussenegger/nvim-lint",
+    opts = {
+      linters = {
+        terraform_validate = {
+          condition = function(ctx)
+            local dir = vim.fn.fnamemodify(ctx.filename, ":h")
+            return vim.fn.isdirectory(dir .. "/.terraform") == 1
+          end,
+          parser = function(output, bufnr)
+            if not output:match("^%s*{") then
+              return {
+                {
+                  lnum = 0,
+                  col = 0,
+                  message = "terraform validate: saída não-JSON (tenv/terraform ou init)",
+                  severity = vim.diagnostic.severity.WARN,
+                },
+              }
+            end
+
+            local linter = require("lint.linters.terraform_validate")()
+            local ok, diagnostics = pcall(linter.parser, output, bufnr)
+            if ok then
+              return diagnostics
+            end
+
+            return {
+              {
+                lnum = 0,
+                col = 0,
+                message = "terraform validate: falha ao interpretar JSON",
+                severity = vim.diagnostic.severity.WARN,
+              },
+            }
+          end,
+        },
+      },
+    },
+  },
 }
