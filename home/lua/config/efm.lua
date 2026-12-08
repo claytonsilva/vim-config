@@ -1,6 +1,6 @@
 -- Register linters and formatters per language
 -- javascript, typescript
-local eslint = require("efmls-configs.linters.eslint")
+local eslint = require("efmls-configs.linters.eslint_d")
 local prettier = require("efmls-configs.formatters.prettier")
 -- local xo = require("efmls-configs.linters.xo")
 -- lua
@@ -29,20 +29,20 @@ local ruff_formatter = require("efmls-configs.formatters.ruff")
 local ruff_sort = require("efmls-configs.formatters.ruff_sort")
 
 local languages = {
-  html = { prettier },
-  css = { prettier, stylelint },
-  scss = { prettier, stylelint },
-  less = { prettier, stylelint },
-  javascript = { eslint, prettier },
-  typescript = { eslint, prettier },
-  lua = { luacheck },
-  go = { golangci_lint, gofmt, goimports },
-  docker = { hadolint },
-  json = { jq_linter, jq_formatter },
-  rust = { rustfmt },
-  terraform = { terraform_fmt },
-  yaml = { prettier, yamllint },
-  python = { ruff, ruff_formatter, ruff_sort },
+	html = { prettier },
+	css = { prettier, stylelint },
+	scss = { prettier, stylelint },
+	less = { prettier, stylelint },
+	javascript = { eslint, prettier },
+	typescript = { eslint, prettier },
+	lua = { luacheck },
+	go = { golangci_lint, gofmt, goimports },
+	docker = { hadolint },
+	json = { jq_linter, jq_formatter },
+	rust = { rustfmt },
+	terraform = { terraform_fmt },
+	yaml = { prettier, yamllint },
+	python = { ruff, ruff_formatter, ruff_sort },
 }
 
 -- Or use the defaults provided by this plugin
@@ -52,34 +52,34 @@ local languages = {
 local local_vim = vim -- luacheck:ignore 113
 
 local efmls_config = {
-  filetypes = local_vim.tbl_keys(languages),
-  settings = {
-    rootMarkers = { ".git/" },
-    languages = languages,
-  },
-  init_options = {
-    documentFormatting = true,
-    documentRangeFormatting = true,
-  },
+	filetypes = local_vim.tbl_keys(languages),
+	settings = {
+		rootMarkers = { ".git/" },
+		languages = languages,
+	},
+	init_options = {
+		documentFormatting = true,
+		documentRangeFormatting = true,
+	},
 }
 
 require("lspconfig").efm.setup(local_vim.tbl_extend("force", efmls_config, {
-  -- Pass your custom lsp config below like on_attach and capabilities
-  --
-  -- on_attach = on_attach,
-  -- capabilities = capabilities,
+	-- Pass your custom lsp config below like on_attach and capabilities
+	--
+	-- on_attach = on_attach,
+	-- capabilities = capabilities,
 }))
 
 local lsp_fmt_group = local_vim.api.nvim_create_augroup("LspFormattingGroup", {})
 local_vim.api.nvim_create_autocmd("BufWritePost", {
-  group = lsp_fmt_group,
-  callback = function(ev)
-    local efm = local_vim.lsp.get_clients({ name = "efm", bufnr = ev.buf })
+	group = lsp_fmt_group,
+	callback = function(ev)
+		local efm = local_vim.lsp.get_clients({ name = "efm", bufnr = ev.buf })
 
-    if local_vim.tbl_isempty(efm) then
-      return
-    end
+		if local_vim.tbl_isempty(efm) then
+			return
+		end
 
-    local_vim.lsp.buf.format({ name = "efm" })
-  end,
+		local_vim.lsp.buf.format({ name = "efm" })
+	end,
 })
